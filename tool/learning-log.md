@@ -75,6 +75,59 @@ val app = Firebase.initializeApp(context)
   * [Firebase documentation](https://firebase.google.com/)
   * [Firebase Android AI and App Check video](https://www.youtube.com/watch?v=ms3vRyTM8w0)
 
+  ### November 30, 2026
+
+* This week, I spent more time exploring **Firebase** for my freedome project idea, **Money Helper**. I created a Firebase project called `money-helper` and reached its main page. Last week, I only tried Firebase a little. This week, I started setting up a project and learning what Firebase might help me build.
+
+* **Money Helper** (freedomproject) is an app idea for people who find it hard to manage their money and sometimes spend more than they planned. Users could record transactions and choose a minimum balance they want to keep. The app would warn them when their balance gets close to that amount or falls below it. I shared this idea with Gemini in Firebase to ask which Firebase tools might be useful when I start coding. IT WAS SUPER SUPER HELPFUL.
+
+* Gemini suggested **Firebase Authentication** for signing users in, so each person’s financial information can be kept private. It also mentioned **Cloud Firestore** and **Firebase SQL Connect** for storing information such as transactions and savings limits. These are possible tools to explore later for sure.
+
+* I asked how the app might send warnings right away. Gemini explained that **Firebase Cloud Messaging (FCM)** can send push notifications. The app would need to check a transaction against the user’s chosen limit, then send a warning if the balance was getting too low. Gemini said that automatic backend checks with **Cloud Functions** require the pay-as-you-go Blaze plan. I should check the current Firebase plan details before choosing how to build this.
+
+* Gemini showed this example of a message a backend could send:
+
+```js
+const message = {
+  notification: {
+    title: "Budget Warning!",
+    body: "You are approaching or have gone under your savings limit!"
+  },
+  token: userDeviceToken,
+  android: { priority: "high" },
+  apns: { headers: { "apns-priority": "10" } }
+};
+
+admin.messaging().send(message)
+  .then((response) => {
+    console.log("Successfully sent warning:", response);
+  })
+  .catch((error) => {
+    console.error("Error sending warning:", error);
+  });
+```
+
+* In this code, `message` holds the notification’s title and text. `userDeviceToken` tells Firebase which device should receive it. The Android and Apple settings help set the message’s delivery priority. `admin.messaging().send(message)` sends it. `.then()` runs if sending works, and `.catch()` runs if there is an error. I shopuld tryit nextweek.
+
+* Gemini also explained some setup needed for Android and iOS. Android may need permission before showing notifications. For iOS, the developer needs to connect Apple’s push-notification service to Firebase and turn on notification options in Xcode. The app also needs to ask the user for permission and get a device token.
+
+* The example Gemini gave for getting a device token was:
+
+```dart
+await Firebase.initializeApp();
+String? token = await FirebaseMessaging.instance.getToken();
+```
+
+* `Firebase.initializeApp()` starts Firebase in the app. `FirebaseMessaging.instance.getToken()` asks Firebase for a unique token for that device. The app can save the token so the backend knows where to send a warning. This example uses **Dart**, a programming language often used with Flutter.
+
+* I learned that Firebase can help with different parts of an app, but setting up a project is not the same as building the app. I have not coded the transaction tracker, balance limit, or notifications yet. I created the Firebase project to get familiar with the tools before I start coding the full project. SO i will use everything that Gemini gave me later.
+
+* My goal over these first two weeks was to get more comfortable with Firebase. Next week, I want to tinker with it much more and begin fully coding. Before then I want to try a small feature, such as saving a test transaction, and learn how the app could compare a balance with a chosen limit.
+
+* **Links I used today:**
+  * [My Firebase project](https://console.firebase.google.com/project/money-helper-6732f/overview)
+  * [Firebase documentation](https://firebase.google.com/)
+
 
 <!-- 
 * Links you used today (websites, videos, etc)
