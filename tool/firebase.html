@@ -1,0 +1,84 @@
+// run thuis
+
+flutter pub add firebase_core cloud_firestore
+dart pub global activate flutterfire_cli
+flutterfire configure
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+
+class MoneyHelperDemo extends StatefulWidget {
+  const MoneyHelperDemo({super.key});
+
+  @override
+  State<MoneyHelperDemo> createState() => _MoneyHelperDemoState();
+}
+
+class _MoneyHelperDemoState extends State<MoneyHelperDemo> {
+  final _amountController = TextEditingController(text: '15');
+  final double _startingBalance = 100;
+  final double _minimumBalance = 80;
+
+  String _message = 'Enter an expense amount and tap Save.';
+
+  Future<void> _saveExpense() async {
+    final amount = double.tryParse(_amountController.text);
+
+    if (amount == null || amount <= 0) {
+      setState(() => _message = 'Enter an amount greater than zero.');
+      return;
+    }
+
+    final newBalance = _startingBalance - amount;
+
+    try {
+      await FirebaseFirestore.instance.collection('transactions').add({
+        'amount': amount,
+        'type': 'expense',
+        'balanceAfter': newBalance,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+
+      setState(() {
+        _message = newBalance <= _minimumBalance
+            ? 'Saved. Warning: your balance is at or below your \$$_minimumBalance limit.'
+            : 'Saved. Your new balance is \$${newBalance.toStringAsFixed(2)}.';
+      });
+    } catch (error) {
+      setState(() => _message = 'Could not save the transaction: $error');
+    }
+  }
+
+  @override
+  void dispose() {
+    _amountController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Money Helper Test')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            const Text('Starting balance: \$100. Minimum: \$80'),
+            TextField(
+              controller: _amountController,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: const InputDecoration(labelText: 'Expense amount'),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: _saveExpense,
+              child: const Text('Save test expense'),
+            ),
+            const SizedBox(height: 16),
+            Text(_message),
+          ],
+        ),
+      ),
+    );
+  }
+}

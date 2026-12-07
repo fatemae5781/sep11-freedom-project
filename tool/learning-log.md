@@ -129,6 +129,23 @@ String? token = await FirebaseMessaging.instance.getToken();
   * [Firebase documentation](https://firebase.google.com/)
 
 
+### 12/7/26
+### December 7, 2026
+
+* Today, I tried writing some Flutter code for my Money Helper idea. I wanted to see how I could save a test expense and check whether a person’s balance was getting too low.
+
+* First, I added Firebase and Cloud Firestore to my Flutter project. I also set up Firebase so the app could connect to my Firebase project. Firebase’s setup guide says to use FlutterFire to connect a Flutter app to Firebase.
+
+* The code I tried lets me enter an expense amount. It starts with a pretend balance of $100 and a minimum balance of $80. When I tap **Save test expense**, it subtracts the expense from the balance and saves the amount and new balance in Firestore.
+
+* For example, if I enter $25, the new balance is $75. Since that is below the $80 limit, the app shows a warning. If Firestore can’t save the transaction, the app shows an error message instead.
+
+* This is only a small test, not the finished app. The balance resets each time, and the code does not send a real notification or connect transactions to individual users yet. I learned how a button, a balance check, and Firestore can work together. Next, I want to try saving more than one transaction and see how I can keep the balance updated.
+
+* **Links I used:**
+  * [Firebase for Flutter setup](https://firebase.google.com/docs/flutter/setup)
+  * [Cloud Firestore quickstart](https://firebase.google.com/docs/firestore/quickstart)
+  * [firebase](https://mathjs.org/)
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
