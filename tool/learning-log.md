@@ -145,7 +145,41 @@ String? token = await FirebaseMessaging.instance.getToken();
 * **Links I used:**
   * [Firebase for Flutter setup](https://firebase.google.com/docs/flutter/setup)
   * [Cloud Firestore quickstart](https://firebase.google.com/docs/firestore/quickstart)
-  * [firebase](https://mathjs.org/)
+  * [firebase](firebase.html)
+
+  ### December 14, 2026
+
+* This week, I have not had as much time to tinker with Firebase as I wanted. I have been working on my writeup, doing other homework, and studying for tests. I still reviewed what I had already tried with Firebase and thought about a useful next step for my **Money Helper** project.
+
+* In my last tinkering session, I tried adding an expense to a pretend balance of `$100`, with a minimum balance of `$80`. If I entered an expense of `$25`, the new balance would be `$75`, so the app would show a warning because the balance is below the limit. That was a small test, and I want to build on it by saving transactions in Firestore.
+
+* This is code I could try next to save a transaction:
+
+```java
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+Future<void> saveTestExpense(double amount, double balanceAfter) async {
+  await FirebaseFirestore.instance.collection('transactions').add({
+    'amount': amount,
+    'balanceAfter': balanceAfter,
+    'createdAt': FieldValue.serverTimestamp(),
+  });
+}
+```
+
+* `saveTestExpense` takes the expense amount and the balance after the expense. It saves them as a new document in a Firestore collection called `transactions`. `createdAt` stores the time Firestore receives the transaction. This code assumes that Firebase has already been connected and initialized in the Flutter app, so I still need to check that setup when I try it.
+
+* I have not tested this new code yet. I did not have enough time this week because of my other schoolwork, but it gives me a clear feature to work on next. This week, I will for sure spend more time tinkering with Firebase and try saving and displaying more than one test transaction.
+
+* Firebase Authentication could help users sign in, and Firestore could store their transactions. Later, I could explore Firebase Cloud Messaging for sending warning notifications. I have not set up sign-in or real notifications yet, so those are still things I need to learn.
+
+* **Links I used:**
+  * [Firebase documentation](https://firebase.google.com/)
+  * [Firebase for Flutter setup](https://firebase.google.com/docs/flutter/setup)
+  * [Cloud Firestore quickstart](https://firebase.google.com/docs/firestore/quickstart)
+
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
